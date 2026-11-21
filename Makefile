@@ -80,9 +80,12 @@ floci-up: ## Start the pinned Floci container and wait for health
 	@for i in $$(seq 1 30); do curl -fs -o /dev/null http://localhost:4566/_floci/health && exit 0; sleep 1; done; \
 		echo "Floci did not become healthy" >&2; exit 1
 
-floci-down: ## Stop Floci and remove the containers it spawned (instances, registry)
+floci-down: ## Stop Floci and remove everything it spawned (instances, registry, volumes)
 	-docker ps -aq --filter "name=floci-aws-" | xargs docker rm -f >/dev/null 2>&1
 	docker compose down
+	@# Floci keeps ECR images and EC2 disks in named volumes and rebuilds ECR repos from them on
+	@# start-up, so a clean slate must remove them too.
+	-docker volume rm floci-aws-ecr-registry-data floci-aws-ec2-volumes >/dev/null 2>&1
 	rm -f infra/terraform.tfstate infra/terraform.tfstate.backup
 
 infra-up: ## terraform apply against Floci (bucket, ECR, DynamoDB, IAM, EC2 fleet)
@@ -112,7 +115,7 @@ package: clean ## Build submission.zip (no venv, state, secrets or caches)
 		-x '.venv/*' '.git/*' 'infra/.terraform/*' 'infra/*.tfstate*' 'infra/.terraform.tfstate.lock.info' \
 		   '.env' '*/__pycache__/*' '.pytest_cache/*' '.mypy_cache/*' '.ruff_cache/*' 'htmlcov/*' \
 		   'docs/_build/*' '.coverage' 'coverage.xml' '*.egg-info/*' 'src/*.egg-info/*' '.fleetctl/*' \
-		   '.DS_Store' '*/.DS_Store' 'Infra Technical Challenge.pdf'
+		   '.DS_Store' '*/.DS_Store' '.vscode/*' '.idea/*' 'Infra Technical Challenge.pdf'
 	@unzip -l submission.zip | tail -1
 
 clean: ## Remove caches and build output

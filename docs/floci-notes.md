@@ -64,6 +64,10 @@ checked on 2026-11-21. Every statement below was observed directly, not taken fr
 - Vulnerability scan findings are unavailable.
 - The SSM agent isn't a separate process. Floci `docker exec`s commands straight into the instance.
 - State is in-memory by default: restarting the `floci` container wipes everything (run `make infra-up seed` again).
+- **Except** two named Docker volumes, `floci-aws-ecr-registry-data` (pushed images) and
+  `floci-aws-ec2-volumes`. On start-up Floci rebuilds ECR repositories from the registry volume, so
+  a later `terraform apply` fails with `RepositoryAlreadyExistsException`. `make floci-down` removes
+  both volumes (found by the clean-slate rebuild test).
 
 ## Simulation boundary
 

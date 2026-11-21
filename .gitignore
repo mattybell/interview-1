@@ -25,3 +25,8 @@ infra/*.tfplan
 .fleetctl/
 submission.zip
 .DS_Store
+# editor
+.vscode/
+.idea/
+# challenge brief (kept local, not redistributed)
+Infra Technical Challenge.pdf
