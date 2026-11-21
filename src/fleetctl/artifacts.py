@@ -67,7 +67,8 @@ def http_get(url: str, timeout: float = 10.0) -> bytes:
     """
     if not url.startswith(("http://", "https://")):
         raise InvalidArtifactError(f"Refusing to fetch non-HTTP URL {url!r}")
-    with urllib.request.urlopen(url, timeout=timeout) as response:  # noqa: S310 - scheme checked above
+    # Scheme validated above, so file:// and custom schemes are impossible here.
+    with urllib.request.urlopen(url, timeout=timeout) as response:  # noqa: S310  # nosec B310
         body: bytes = response.read()
     return body
 

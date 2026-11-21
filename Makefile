@@ -54,7 +54,8 @@ typecheck: ## mypy --strict on src/
 
 security: ## bandit (code), pip-audit (deps), checkov (IaC)
 	$(BIN)/bandit -q -c pyproject.toml -r src
-	$(BIN)/pip-audit --strict --progress-spinner off --disable-pip --no-deps -r requirements/base.txt
+	$(BIN)/pip-audit --strict --progress-spinner off --disable-pip --require-hashes \
+		-r requirements/base.txt -r requirements/dev.txt
 	docker run --rm -v "$(CURDIR)/infra:/tf:ro" -v "$(CURDIR)/.checkov.yaml:/.checkov.yaml:ro" \
 		$(CHECKOV_IMG) --quiet --compact --config-file /.checkov.yaml -d /tf
 
