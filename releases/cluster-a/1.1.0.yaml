@@ -1,0 +1,19 @@
+# Minor release: arm + fluid images and configs, incubator image only. Centrifuge unchanged.
+apiVersion: fleetctl/v1
+kind: Release
+cluster: cluster-a
+version: 1.1.0
+description: Arm motion tuning, fluid handler retry logic, incubator firmware bump.
+modules:
+  arm:
+    image: 1.1.0
+    configs: {arm1: 1.1.0, arm2: 1.1.0}
+  fluid:
+    image: 1.1.0
+    configs: {fluid1: 1.1.0, fluid2: 1.1.0, fluid3: 1.1.0, fluid4: 1.1.0}
+  incubator:
+    image: 1.1.0
+    configs: {incubator1: 1.0.0, incubator2: 1.0.0, incubator3: 1.0.0, incubator4: 1.0.0}
+  centrifuge:
+    image: 1.0.0
+    configs: {centrifuge1: 1.0.0}

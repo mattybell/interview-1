@@ -1,0 +1,6 @@
+# Checkov configuration. Resource-level skips (with reasons) live next to the resource as
+# `# checkov:skip=` comments in infra/*.tf so the justification is reviewed with the code.
+framework:
+  - terraform
+compact: true
+quiet: true

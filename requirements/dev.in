@@ -1,0 +1,32 @@
+# Dev, test, lint, security and docs tooling. Constrained to the runtime pins.
+-c base.txt
+
+# build backend (installed explicitly so `pip install --no-build-isolation -e .` is reproducible)
+setuptools
+wheel
+
+# test
+pytest
+pytest-cov
+moto[ec2,ecr,s3,ssm,dynamodb,sts]
+
+# lint / types
+ruff
+mypy
+boto3-stubs[ec2,ecr,s3,ssm,dynamodb,sts]
+types-PyYAML
+
+# security
+bandit
+pip-audit
+
+# docs
+sphinx
+furo
+myst-parser
+sphinx-click
+sphinxcontrib-mermaid
+
+# workflow
+pre-commit
+pip-tools

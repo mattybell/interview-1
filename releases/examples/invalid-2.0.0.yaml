@@ -1,0 +1,19 @@
+# Deliberately INVALID release, used in the demo to show what validation catches:
+#   * arm image 2.0.0 needs config schema 2, but arm configs 1.1.0 are schema 1
+#   * incubator2's 1.1.0 config has no hardware section (content inspection)
+#   * centrifuge1 is missing entirely (coverage)
+apiVersion: fleetctl/v1
+kind: Release
+cluster: cluster-a
+version: 2.0.0-rc.1
+description: Should never deploy.
+modules:
+  arm:
+    image: 2.0.0
+    configs: {arm1: 1.1.0, arm2: 1.1.0}
+  fluid:
+    image: 1.1.0
+    configs: {fluid1: 1.1.0, fluid2: 1.1.0, fluid3: 1.1.0, fluid4: 1.1.0}
+  incubator:
+    image: 1.1.0
+    configs: {incubator1: 1.1.0, incubator2: 1.1.0, incubator3: 1.1.0, incubator4: 1.1.0}

@@ -1,0 +1,27 @@
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+# docs
+docs/_build/
+# terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/.terraform.tfstate.lock.info
+infra/*.tfplan
+# local env / secrets
+.env
+# runtime / build output
+.fleetctl/
+submission.zip
+.DS_Store
