@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fleetctl"
+version = "0.1.0"
+description = "Deploy versioned module-service images and configs to robotic clusters."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "LicenseRef-Proprietary"
+# Ranges here; exact, hashed pins live in requirements/base.txt (compiled by pip-tools).
+dependencies = [
+    "boto3>=1.35",
+    "click>=8.1",
+    "packaging>=24.0",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "rich>=13.7",
+]
+
+[project.scripts]
+fleetctl = "fleetctl.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fleetctl = ["device/*.sh", "py.typed"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = ["scripts/spikes"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",   # pycodestyle / pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "S",             # bandit-style security rules
+    "D",             # docstrings
+    "SIM", "RUF", "PL", "PT", "C4", "RET", "ARG", "DTZ", "T20",
+]
+ignore = [
+    "PLR0913",  # CLI/service functions legitimately take many keyword args
+    "D105", "D107",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "PLR2004", "ARG", "S105", "S106", "S108"]
+"scripts/**" = ["T20", "S603", "S607"]
+"docs/conf.py" = ["D100", "A001"]
+# Click passes options as parameters; long signatures are inherent to command functions.
+"src/fleetctl/cli.py" = ["PLR0917"]
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["moto.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------- pytest / coverage
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "integration: needs a running Floci (make floci-up infra-up seed)",
+]
+filterwarnings = ["error", "ignore::DeprecationWarning:botocore.*"]
+
+[tool.coverage.run]
+branch = true
+source = ["fleetctl"]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", "scripts/spikes"]

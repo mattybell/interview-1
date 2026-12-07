@@ -110,12 +110,9 @@ demo: ## Scripted end-to-end walkthrough
 	./scripts/demo.sh
 
 # ------------------------------------------------------------------ submission
-package: clean ## Build submission.zip (no venv, state, secrets or caches)
-	zip -qr submission.zip . \
-		-x '.venv/*' '.git/*' 'infra/.terraform/*' 'infra/*.tfstate*' 'infra/.terraform.tfstate.lock.info' \
-		   '.env' '*/__pycache__/*' '.pytest_cache/*' '.mypy_cache/*' '.ruff_cache/*' 'htmlcov/*' \
-		   'docs/_build/*' '.coverage' 'coverage.xml' '*.egg-info/*' 'src/*.egg-info/*' '.fleetctl/*' \
-		   '.DS_Store' '*/.DS_Store' '.vscode/*' '.idea/*' 'Infra Technical Challenge.pdf'
+package: ## Build submission.zip from git-tracked files only (no venv, state, secrets or caches)
+	rm -f submission.zip
+	git ls-files | zip -q -X submission.zip -@
 	@unzip -l submission.zip | tail -1
 
 clean: ## Remove caches and build output
